@@ -8,23 +8,16 @@
   <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
   <style>
-    body {
-      margin: 0;
-      background: #ffffff;
-    }
-    * {
-      box-sizing: border-box;
-    }
-    button, input, textarea {
-      font-family: inherit;
-    }
+    body { margin: 0; background: #ffffff; }
+    * { box-sizing: border-box; }
+    button, input, textarea { font-family: inherit; }
   </style>
 </head>
 <body>
   <div id="root"></div>
 
   <script type="text/babel">
-    const { useState, useRef, useEffect } = React;
+    const { useState } = React;
 
     const STEPS = [
       {
@@ -35,16 +28,14 @@
             type: "textarea",
             label: "あなたのビジネスを一言で表すと？",
             hint: "肩書きではなく「何をしている人か」を自分の言葉で。",
-            placeholder: "私は〇〇が〇〇できるように〇〇している",
-            supportPrompt: "女性起業家がビジネスを一言で言語化するのを手伝ってください。「私は〇〇が〇〇できるように〇〇している」という形式で引き出すため、まず「どんな仕事をしていますか？どんな人が相手ですか？」と聞いてください。答えに応じて深掘りし、最終的に一文にまとめてあげてください。"
+            placeholder: "私は〇〇が〇〇できるように〇〇している"
           },
           {
             id: "q1b",
             type: "textarea",
             label: "なぜそのビジネスを始めたのか？（原体験）",
             hint: "あなたの「なぜ」が発信の燃料になります。",
-            placeholder: "かつて私は〜という経験をした。だからこそ今...",
-            supportPrompt: "女性起業家がビジネスを始めた原体験・動機を言語化するのを手伝ってください。「過去にどんな経験や悩みがありましたか？」「その経験が今の仕事にどうつながっていますか？」と段階的に聞き、感情的なストーリーとして引き出してください。"
+            placeholder: "かつて私は〜という経験をした。だからこそ今..."
           },
         ],
       },
@@ -56,24 +47,21 @@
             type: "textarea",
             label: "理想のフォロワー・お客様はどんな人？",
             hint: "「全員」は誰にも刺さりません。一人のリアルな人物像を。",
-            placeholder: "30代、子育て中、副業を始めたいけど時間がなくて...",
-            supportPrompt: "女性起業家がターゲット像を具体化するのを手伝ってください。「今まで来たお客様で、一番喜んでくれた人はどんな人でしたか？」「その人の年代・状況・悩みを教えてください」と聞いて、具体的な一人物像を引き出してください。"
+            placeholder: "30代、子育て中、副業を始めたいけど時間がなくて..."
           },
           {
             id: "q2b",
             type: "textarea",
             label: "その人が抱えている「言語化できていない悩み」は？",
             hint: "本人も気づいていない深層の悩みを言語化できると刺さります。",
-            placeholder: "本当は〜したいのに、〜だから行動できない、という感覚",
-            supportPrompt: "女性起業家のターゲットが抱える深層の悩みを言語化するのを手伝ってください。「お客様がよく口にする言葉や愚痴はありますか？」「その人が本当は何をしたいと思っていると感じますか？」と聞いて、表面的な悩みの奥にある感情を言語化してください。"
+            placeholder: "本当は〜したいのに、〜だから行動できない、という感覚"
           },
           {
             id: "q2c",
             type: "textarea",
             label: "その人はどんな言葉で検索する？",
             hint: "検索ワードを知ることでハッシュタグ戦略にもつながります。",
-            placeholder: "「育児 仕事 両立」「在宅ワーク」など",
-            supportPrompt: "女性起業家のターゲットが使う検索ワードを一緒に考えてください。「あなたのお客様はどんな悩みを持っていますか？」と聞いて、その悩みからGoogleやInstagramで検索しそうなキーワードを3〜5個提案してください。"
+            placeholder: "「育児 仕事 両立」「在宅ワーク」など"
           },
         ],
       },
@@ -99,8 +87,7 @@
             type: "textarea",
             label: "3ヶ月後、どんな状態になっていたら成功？",
             hint: "具体的な数字があると逆算しやすくなります。",
-            placeholder: "フォロワーが〇〇人、月に〇〇件の問い合わせ など",
-            supportPrompt: "女性起業家がインスタの3ヶ月後の目標を言語化するのを手伝ってください。「今月の売上や問い合わせ数はどれくらいですか？」「インスタで達成したいのは集客・認知・販売のどれが一番ですか？」と聞いて、具体的な数字目標を一緒に設定してください。"
+            placeholder: "フォロワーが〇〇人、月に〇〇件の問い合わせ など"
           },
         ],
       },
@@ -112,8 +99,7 @@
             type: "textarea",
             label: "あなたが得意なこと・人より詳しいことは？",
             hint: "3つ以上書き出してみましょう。意外なものが強みになります。",
-            placeholder: "時短料理、SNS運用、感情のコントロール...",
-            supportPrompt: "女性起業家が自分の強み・得意分野を発掘するのを手伝ってください。「友達によく相談される話題は何ですか？」「仕事以外で人より詳しいと思うことは？」「過去に誰かに感謝された経験はありますか？」と聞いて、強みを3〜5個引き出してください。"
+            placeholder: "時短料理、SNS運用、感情のコントロール..."
           },
           {
             id: "q4b",
@@ -135,8 +121,7 @@
             type: "textarea",
             label: "発信テーマのアイデアを3〜5個書き出して",
             hint: "完璧じゃなくていい。まず出し切ることが大事。",
-            placeholder: "①週3勤務で月30万達成した方法\n②子育て中でも続けられる習慣\n③...",
-            supportPrompt: "女性起業家のInstagram投稿テーマを一緒に考えてください。まず「あなたのビジネスジャンルと、フォロワーに解決してあげたい悩みを教えてください」と聞いてから、得意分野とターゲットの悩みを組み合わせた「バズりやすい投稿テーマ」を5つ提案してください。"
+            placeholder: "①週3勤務で月30万達成した方法\n②子育て中でも続けられる習慣\n③..."
           },
         ],
       },
@@ -148,16 +133,14 @@
             type: "textarea",
             label: "同じジャンルの人と、あなたが違う点は？",
             hint: "経歴・属性・切り口・キャラクター、何でも差別化になります。",
-            placeholder: "実体験ベース、特定の職種に特化、関西弁の親しみやすさ...",
-            supportPrompt: "女性起業家が自分の差別化ポイントを言語化するのを手伝ってください。「同じジャンルの発信者と比べて、あなたならではの経歴・属性・視点はありますか？」「お客様にどんな言葉で感謝されましたか？」と聞いて、3つの差別化ポイントを引き出してください。"
+            placeholder: "実体験ベース、特定の職種に特化、関西弁の親しみやすさ..."
           },
           {
             id: "q5b",
             type: "textarea",
             label: "あなたのアカウントをフォローする「唯一の理由」を一文で",
             hint: "これがプロフィール文の核になります。",
-            placeholder: "〇〇したい人が、〇〇を学べる唯一のアカウント",
-            supportPrompt: "女性起業家のInstagramアカウントをフォローする「唯一の理由」を一文で言語化するのを手伝ってください。「あなたのビジネスジャンル」「ターゲット」「差別化ポイント」を教えてもらい、「〇〇したい人が〇〇できる唯一のアカウント」という形式で3パターン提案してください。"
+            placeholder: "〇〇したい人が、〇〇を学べる唯一のアカウント"
           },
         ],
       },
@@ -176,199 +159,18 @@
             type: "textarea",
             label: "投稿が止まってしまう「いつものパターン」は？",
             hint: "パターンを自覚することが、対策の第一歩です。",
-            placeholder: "ネタが尽きる、完璧を求めすぎる、反応がないとモチベが落ちる...",
-            supportPrompt: "女性起業家がInstagram投稿を止めてしまうパターンを一緒に分析してください。「これまでどのタイミングで投稿が止まりましたか？」「止まった時、どんな気持ちでしたか？」と聞いて、パターンを3つ以内で整理してあげてください。"
+            placeholder: "ネタが尽きる、完璧を求めすぎる、反応がないとモチベが落ちる..."
           },
           {
             id: "q6c",
             type: "textarea",
             label: "そのパターンを防ぐために、今日から決めるルールは？",
             hint: "小さくていい。守れるルールを1つ決めましょう。",
-            placeholder: "完成度70%でも投稿する、毎週日曜にネタ出し時間をとる...",
-            supportPrompt: "女性起業家がInstagramを継続するための具体的なルールを一緒に決めてください。「どんな理由で投稿が止まりがちですか？」と聞いて、その原因に合わせた「今日から守れる小さなルール」を3つ提案してください。完璧主義・ネタ切れ・モチベ低下など原因別に対策を変えてください。"
+            placeholder: "完成度70%でも投稿する、毎週日曜にネタ出し時間をとる..."
           },
         ],
       },
     ];
-
-    function SupportModal({ question, stepColor, onClose, onApply }) {
-      const [messages, setMessages] = useState([]);
-      const [input, setInput] = useState("");
-      const [loading, setLoading] = useState(false);
-      const [draft, setDraft] = useState("");
-      const bottomRef = useRef(null);
-
-      useEffect(() => {
-        startChat();
-      }, []);
-
-      useEffect(() => {
-        bottomRef.current?.scrollIntoView({ behavior: "smooth" });
-      }, [messages, loading]);
-
-      const startChat = async () => {
-        setLoading(true);
-        try {
-          setTimeout(() => {
-            setMessages([
-              {
-                role: "assistant",
-                content: "この完成版では、AI機能はまだ未接続です。まずはワーク本体の公開を進めましょう。あとでAPIをつなげれば、このボタンも使えるようにできます。"
-              }
-            ]);
-            setLoading(false);
-          }, 400);
-        } catch {
-          setMessages([{ role: "assistant", content: "接続エラーが発生しました。もう一度お試しください。" }]);
-          setLoading(false);
-        }
-      };
-
-      const sendMessage = async () => {
-        if (!input.trim() || loading) return;
-        const userMsg = input.trim();
-        setInput("");
-        setMessages(prev => [
-          ...prev,
-          { role: "user", content: userMsg },
-          {
-            role: "assistant",
-            content: "この公開版ではAI機能は未接続です。ワーク自体はそのまま使えます。必要なら次にAI接続版へ進められます。"
-          }
-        ]);
-      };
-
-      const displayText = (text) => text.replace(/【草案】[\s\S]*/, "").trim() || text;
-
-      return (
-        <div
-          style={{
-            position: "fixed",
-            inset: 0,
-            background: "rgba(0,0,0,0.5)",
-            display: "flex",
-            alignItems: "flex-end",
-            justifyContent: "center",
-            zIndex: 1000
-          }}
-          onClick={e => e.target === e.currentTarget && onClose()}
-        >
-          <div style={{
-            background: "#fff",
-            borderRadius: "20px 20px 0 0",
-            width: "100%",
-            maxWidth: 640,
-            maxHeight: "88vh",
-            display: "flex",
-            flexDirection: "column",
-            animation: "slideUp 0.3s ease"
-          }}>
-            <div style={{ padding: "16px 20px 12px", borderBottom: "1px solid #f3f4f6", display: "flex", alignItems: "center", gap: "10px", flexShrink: 0 }}>
-              <div style={{ width: 34, height: 34, borderRadius: "50%", background: stepColor + "18", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "16px" }}>🤖</div>
-              <div style={{ flex: 1 }}>
-                <div style={{ fontSize: "14px", fontWeight: 600, color: "#111827" }}>AIサポート</div>
-                <div style={{ fontSize: "11px", color: "#9ca3af" }}>対話しながら一緒に言語化しましょう</div>
-              </div>
-              <button onClick={onClose} style={{ background: "#f3f4f6", border: "none", borderRadius: "50%", width: 30, height: 30, cursor: "pointer", fontSize: "13px", color: "#6b7280" }}>✕</button>
-            </div>
-
-            <div style={{ margin: "12px 16px 0", padding: "10px 14px", background: stepColor + "12", borderRadius: "10px", borderLeft: `3px solid ${stepColor}`, flexShrink: 0 }}>
-              <div style={{ fontSize: "11px", color: stepColor, fontWeight: 600, marginBottom: "2px" }}>答えたい質問</div>
-              <div style={{ fontSize: "12px", color: "#374151" }}>{question.label}</div>
-            </div>
-
-            <div style={{ flex: 1, overflowY: "auto", padding: "14px 16px", display: "flex", flexDirection: "column", gap: "10px" }}>
-              {messages.map((m, i) => (
-                <div key={i} style={{ display: "flex", justifyContent: m.role === "user" ? "flex-end" : "flex-start" }}>
-                  {m.role === "assistant" && (
-                    <div style={{ width: 26, height: 26, borderRadius: "50%", background: stepColor + "20", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "12px", marginRight: "6px", flexShrink: 0, alignSelf: "flex-end" }}>🤖</div>
-                  )}
-                  <div style={{
-                    maxWidth: "80%",
-                    padding: "10px 14px",
-                    borderRadius: m.role === "user" ? "16px 16px 4px 16px" : "16px 16px 16px 4px",
-                    background: m.role === "user" ? stepColor : "#f3f4f6",
-                    color: m.role === "user" ? "#fff" : "#111827",
-                    fontSize: "13px",
-                    lineHeight: 1.65,
-                    whiteSpace: "pre-wrap"
-                  }}>
-                    {displayText(m.content)}
-                  </div>
-                </div>
-              ))}
-              {loading && (
-                <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-                  <div style={{ width: 26, height: 26, borderRadius: "50%", background: stepColor + "20", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "12px" }}>🤖</div>
-                  <div style={{ padding: "10px 16px", background: "#f3f4f6", borderRadius: "16px 16px 16px 4px" }}>
-                    読み込み中...
-                  </div>
-                </div>
-              )}
-              <div ref={bottomRef} />
-            </div>
-
-            {draft && (
-              <div style={{ margin: "0 16px 8px", padding: "12px 14px", background: "#f0fdf4", border: "1px solid #86efac", borderRadius: "12px", flexShrink: 0 }}>
-                <div style={{ fontSize: "11px", fontWeight: 600, color: "#15803d", marginBottom: "5px" }}>📝 草案ができました</div>
-                <div style={{ fontSize: "12px", color: "#374151", marginBottom: "10px", lineHeight: 1.65 }}>{draft}</div>
-                <button
-                  onClick={() => { onApply(draft); onClose(); }}
-                  style={{
-                    padding: "7px 18px",
-                    borderRadius: "8px",
-                    border: "none",
-                    background: "#22c55e",
-                    color: "#fff",
-                    fontSize: "12px",
-                    fontWeight: 600,
-                    cursor: "pointer"
-                  }}
-                >
-                  この文を回答欄に反映する ✓
-                </button>
-              </div>
-            )}
-
-            <div style={{ padding: "10px 16px 20px", borderTop: "1px solid #f3f4f6", display: "flex", gap: "8px", flexShrink: 0 }}>
-              <input
-                value={input}
-                onChange={e => setInput(e.target.value)}
-                onKeyDown={e => e.key === "Enter" && !e.shiftKey && sendMessage()}
-                placeholder="返答を入力してください..."
-                style={{
-                  flex: 1,
-                  padding: "10px 14px",
-                  borderRadius: "10px",
-                  border: "1px solid #e5e7eb",
-                  fontSize: "13px",
-                  outline: "none",
-                  background: "#f9fafb",
-                  color: "#111827"
-                }}
-              />
-              <button
-                onClick={sendMessage}
-                disabled={loading || !input.trim()}
-                style={{
-                  padding: "10px 18px",
-                  borderRadius: "10px",
-                  border: "none",
-                  background: input.trim() && !loading ? stepColor : "#e5e7eb",
-                  color: "#fff",
-                  fontSize: "13px",
-                  fontWeight: 600,
-                  cursor: input.trim() && !loading ? "pointer" : "not-allowed",
-                  whiteSpace: "nowrap"
-                }}
-              >
-                送信
-              </button>
-            </div>
-          </div>
-        </div>
-      );
-    }
 
     function Chip({ label, selected, onClick, color }) {
       return (
@@ -391,68 +193,33 @@
     }
 
     function QuestionField({ q, value, onChange, stepColor }) {
-      const [showModal, setShowModal] = useState(false);
-
       if (q.type === "textarea") {
         return (
-          <>
-            <div style={{ marginBottom: "20px" }}>
-              <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "8px", marginBottom: "4px" }}>
-                <div style={{ fontSize: "13px", fontWeight: 500, color: "#374151", flex: 1, lineHeight: 1.5 }}>{q.label}</div>
-                {q.supportPrompt && (
-                  <button
-                    onClick={() => setShowModal(true)}
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: "4px",
-                      padding: "4px 10px",
-                      borderRadius: "999px",
-                      border: `1px solid ${stepColor}50`,
-                      background: stepColor + "10",
-                      color: stepColor,
-                      fontSize: "11px",
-                      fontWeight: 600,
-                      cursor: "pointer",
-                      whiteSpace: "nowrap",
-                      flexShrink: 0,
-                      transition: "all 0.15s"
-                    }}
-                  >
-                    💬 AIに手伝ってもらう
-                  </button>
-                )}
-              </div>
-              <div style={{ fontSize: "12px", color: "#9ca3af", marginBottom: "8px" }}>{q.hint}</div>
-              <textarea
-                value={value || ""}
-                onChange={e => onChange(q.id, e.target.value)}
-                placeholder={q.placeholder}
-                rows={3}
-                style={{
-                  width: "100%",
-                  padding: "10px 12px",
-                  borderRadius: "10px",
-                  border: value ? `1.5px solid ${stepColor}40` : "1px solid #e5e7eb",
-                  fontSize: "13px",
-                  lineHeight: 1.7,
-                  color: "#111827",
-                  background: value ? stepColor + "06" : "#f9fafb",
-                  resize: "vertical",
-                  outline: "none",
-                  transition: "border 0.2s, background 0.2s"
-                }}
-              />
+          <div style={{ marginBottom: "20px" }}>
+            <div style={{ fontSize: "13px", fontWeight: 500, color: "#374151", marginBottom: "4px", lineHeight: 1.5 }}>
+              {q.label}
             </div>
-            {showModal && (
-              <SupportModal
-                question={q}
-                stepColor={stepColor}
-                onClose={() => setShowModal(false)}
-                onApply={text => onChange(q.id, text)}
-              />
-            )}
-          </>
+            <div style={{ fontSize: "12px", color: "#9ca3af", marginBottom: "8px" }}>{q.hint}</div>
+            <textarea
+              value={value || ""}
+              onChange={e => onChange(q.id, e.target.value)}
+              placeholder={q.placeholder}
+              rows={3}
+              style={{
+                width: "100%",
+                padding: "10px 12px",
+                borderRadius: "10px",
+                border: value ? `1.5px solid ${stepColor}40` : "1px solid #e5e7eb",
+                fontSize: "13px",
+                lineHeight: 1.7,
+                color: "#111827",
+                background: value ? stepColor + "06" : "#f9fafb",
+                resize: "vertical",
+                outline: "none",
+                transition: "border 0.2s, background 0.2s"
+              }}
+            />
+          </div>
         );
       }
 
@@ -508,24 +275,6 @@
 
           <h2 style={{ fontSize: "22px", fontWeight: 700, color: "#111827", margin: "0 0 2px" }}>{step.title}</h2>
           <p style={{ fontSize: "14px", color: step.color, fontWeight: 500, margin: "0 0 16px" }}>{step.subtitle}</p>
-
-          {step.questions.some(q => q.supportPrompt) && (
-            <div style={{
-              display: "flex",
-              alignItems: "flex-start",
-              gap: "8px",
-              padding: "10px 14px",
-              marginBottom: "18px",
-              background: step.color + "0C",
-              borderRadius: "10px",
-              border: `1px dashed ${step.color}40`
-            }}>
-              <span style={{ fontSize: "14px", flexShrink: 0, marginTop: "1px" }}>💬</span>
-              <span style={{ fontSize: "12px", color: step.color, lineHeight: 1.6 }}>
-                言葉が出てこないときは、各質問の横にある <strong>「AIに手伝ってもらう」</strong> を押すと、対話形式で答えを引き出せる設計です。
-              </span>
-            </div>
-          )}
 
           <div style={{ height: "4px", background: "#f3f4f6", borderRadius: "2px", marginBottom: "24px", overflow: "hidden" }}>
             <div style={{ height: "100%", width: `${progress}%`, background: step.color, borderRadius: "2px", transition: "width 0.4s ease" }} />
@@ -591,18 +340,6 @@
     }
 
     function SummaryScreen({ answers, onBack }) {
-      const [loading, setLoading] = useState(false);
-      const [aiResult, setAiResult] = useState("");
-
-      const generateIdeas = async () => {
-        setLoading(true);
-        setAiResult("");
-        setTimeout(() => {
-          setAiResult("この完成版では、AI生成はまだ未接続です。\n\nまずはこのワークを公開して、必要なら次のステップでAI接続版に進めるのがおすすめです。");
-          setLoading(false);
-        }, 500);
-      };
-
       return (
         <div style={{ animation: "fadeIn 0.4s ease" }}>
           <div style={{ textAlign: "center", marginBottom: "28px" }}>
@@ -620,66 +357,22 @@
             </div>
           ))}
 
-          <div style={{ marginTop: "28px" }}>
-            {!aiResult && (
-              <button
-                onClick={generateIdeas}
-                disabled={loading}
-                style={{
-                  width: "100%",
-                  padding: "14px",
-                  borderRadius: "12px",
-                  border: "none",
-                  background: loading ? "#e5e7eb" : "linear-gradient(135deg, #c084fc, #f472b6)",
-                  color: "#fff",
-                  fontSize: "15px",
-                  fontWeight: 700,
-                  cursor: loading ? "not-allowed" : "pointer",
-                  marginBottom: "10px"
-                }}
-              >
-                {loading ? "AIが作成中..." : "✨ AIにプロフィール文と投稿案を作ってもらう"}
-              </button>
-            )}
-
-            {aiResult && (
-              <div style={{ background: "#faf5ff", border: "1px solid #e9d5ff", borderRadius: "14px", padding: "20px", marginBottom: "12px", animation: "fadeIn 0.5s ease" }}>
-                <div style={{ fontSize: "13px", fontWeight: 700, color: "#7c3aed", marginBottom: "12px" }}>✨ AIからの提案</div>
-                <div style={{ fontSize: "13px", color: "#374151", lineHeight: 1.8, whiteSpace: "pre-wrap" }}>{aiResult}</div>
-                <button
-                  onClick={generateIdeas}
-                  style={{
-                    marginTop: "14px",
-                    padding: "8px 18px",
-                    borderRadius: "8px",
-                    border: "1px solid #e9d5ff",
-                    background: "transparent",
-                    color: "#7c3aed",
-                    fontSize: "12px",
-                    cursor: "pointer"
-                  }}
-                >
-                  もう一度生成する
-                </button>
-              </div>
-            )}
-
-            <button
-              onClick={onBack}
-              style={{
-                width: "100%",
-                padding: "11px",
-                borderRadius: "10px",
-                border: "1px solid #e5e7eb",
-                background: "transparent",
-                color: "#6b7280",
-                fontSize: "13px",
-                cursor: "pointer"
-              }}
-            >
-              ← ワークを修正する
-            </button>
-          </div>
+          <button
+            onClick={onBack}
+            style={{
+              width: "100%",
+              padding: "11px",
+              borderRadius: "10px",
+              border: "1px solid #e5e7eb",
+              background: "transparent",
+              color: "#6b7280",
+              fontSize: "13px",
+              cursor: "pointer",
+              marginTop: "12px"
+            }}
+          >
+            ← ワークを修正する
+          </button>
         </div>
       );
     }
@@ -699,14 +392,7 @@
       return (
         <div style={{ maxWidth: 640, margin: "0 auto", padding: "32px 20px", fontFamily: "'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif" }}>
           <style>{`
-            @keyframes fadeIn {
-              from { opacity: 0; transform: translateY(10px); }
-              to { opacity: 1; transform: translateY(0); }
-            }
-            @keyframes slideUp {
-              from { transform: translateY(100%); }
-              to { transform: translateY(0); }
-            }
+            @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
           `}</style>
 
           {!showSummary && (
