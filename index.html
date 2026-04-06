@@ -340,6 +340,26 @@
     }
 
     function SummaryScreen({ answers, onBack }) {
+      const buildSummaryText = () => {
+        return STEPS.flatMap(s =>
+          s.questions.map(q => {
+            const v = answers[q.id];
+            if (!v || (Array.isArray(v) && v.length === 0)) return null;
+            return `${q.label}\n${Array.isArray(v) ? v.join("、") : v}`;
+          }).filter(Boolean)
+        ).join("\n\n");
+      };
+
+      const copyToClipboard = async () => {
+        const text = buildSummaryText();
+        try {
+          await navigator.clipboard.writeText(text);
+          alert("内容をコピーしました");
+        } catch (e) {
+          alert("コピーできませんでした");
+        }
+      };
+
       return (
         <div style={{ animation: "fadeIn 0.4s ease" }}>
           <div style={{ textAlign: "center", marginBottom: "28px" }}>
@@ -356,6 +376,25 @@
               ))}
             </div>
           ))}
+
+          <button
+            onClick={copyToClipboard}
+            style={{
+              width: "100%",
+              padding: "12px",
+              borderRadius: "10px",
+              border: "none",
+              background: "#111827",
+              color: "#fff",
+              fontSize: "14px",
+              cursor: "pointer",
+              marginTop: "8px",
+              marginBottom: "10px",
+              fontWeight: 600
+            }}
+          >
+            📋 内容をコピーする
+          </button>
 
           <button
             onClick={onBack}
